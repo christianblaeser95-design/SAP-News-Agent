@@ -1,0 +1,19 @@
+name: SAP News Agent                                                                                                              
+                                                                                                                                    
+  on:
+    schedule:
+      - cron: '0 6 * * *'  # 8:00 Uhr Deutschland (UTC+2)
+    workflow_dispatch:      # Manuell ausführbar
+
+  jobs:
+    send-news:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+        - uses: actions/setup-python@v5
+          with:
+            python-version: '3.11'
+        - run: pip install requests feedparser
+        - run: python send_news.py
+          env:
+            RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
